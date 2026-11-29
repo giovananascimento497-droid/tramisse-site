@@ -1810,6 +1810,11 @@
       "nome": "Blusa Tabata",
       "descricao": "Blusa frente única de caimento fluido, com decote drapeado e amarração delicada, uma peça minimalista que traduz elegância sem esforço.",
       "tecido": "",
+      "combina": [
+        121,
+        26,
+        36
+      ],
       "preco": 99,
       "precoDe": 0,
       "categoria": "roupas",
@@ -1844,7 +1849,7 @@
         {
           "cor": "ma",
           "tamanho": "M",
-          "estoque": 0
+          "estoque": 1
         }
       ],
       "imagens": [
@@ -1854,11 +1859,6 @@
         "/assets/products/blusa-tabata-musfb7fy.jpg",
         "/assets/products/blusa-tabata-musfb7yg.jpg",
         "/assets/products/blusa-tabata-musfb8fh.jpg"
-      ],
-      "combina": [
-        121,
-        26,
-        36
       ]
     },
     {
@@ -1940,7 +1940,7 @@
         {
           "cor": "ro",
           "tamanho": "M",
-          "estoque": 1
+          "estoque": 0
         },
         {
           "cor": "ro",
