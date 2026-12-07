@@ -45,20 +45,22 @@ const RAW=[
 ["Blusa Chiffon","Blusas",89.9,"Night","am:P","Blusa em chiffon.","N","Chiffon"],
 /* Fornecedora NM: preço = custo + frete rateado (6,4%) margem entre 50% e 105% sobre o custo, teto de R$ 299,90. 1 unidade por tamanho. */
 ["Conjunto Off White","Conjuntos",299.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
-["Cropped Verde","Croppeds",139.9,"Weekend","ve:P,M","Cropped verde, combina com a Saia Verde.","N","","NM",1],
-["Saia Verde","Saias",269.9,"Weekend","ve:P,M","Saia verde, combina com o Cropped Verde.","N","","NM",1],
-["Vestido Midi Shine Vermelho","Vestidos",289.9,"Night","vm:P,M","Vestido midi em tecido shine, com brilho sutil.","N","Shine","NM",1],
-["Macaquinho Off White","Macacões",299.9,"Weekend","of:P","Macaquinho off-white.","N","","NM",1],
-["Vestido Paetê Off White","Vestidos",199.9,"Night","of:P,M","Vestido off-white bordado em paetê.","N","Paetê","NM",1],
-["Blusa Paetê Off White","Blusas",129.9,"Night","of:P,M","Blusa off-white em paetê.","N","Paetê","NM",1],
-["Vestido Shine Preto","Vestidos",289.9,"Night","pr:M","Vestido em tecido shine, com brilho sutil.","N","Shine","NM",1],
-["Vestido Longo Malha Shine","Vestidos",299.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1],
+["Cropped Verde","Croppeds",139.9,"Weekend","ve:P,M","Cropped tomara que caia estruturado, com recortes e barra assimétrica. Forma conjunto com a Saia Verde.","N","","NM",1],
+["Saia Verde","Saias",269.9,"Weekend","ve:P,M","Saia longa evasê, com bolsos. Forma conjunto com o Cropped Verde.","N","","NM",1],
+["Vestido Midi Shine Vermelho","Vestidos",289.9,"Night","vm:P,M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
+["Macaquinho Off White","Macacões",299.9,"Weekend","of:P","Macaquinho fluido de mangas amplas, decote transpassado, cintura elástica e babados em camadas.","N","","NM",1],
+["Vestido Paetê Off White","Vestidos",199.9,"Night","of:P,M","Vestido curto em paetê, alças finas, com renda no decote e na barra.","N","Paetê","NM",1],
+["Blusa Paetê Off White","Blusas",129.9,"Night","of:P,M","Blusa de alças finas toda em paetê, decote em V e caimento solto.","N","Paetê","NM",1],
+["Vestido Shine Preto","Vestidos",289.9,"Night","pr:M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
+["Vestido Longo Malha Shine","Vestidos",299.9,"Night","vm:M","Vestido longo em malha shine, alças finas, blusê com cós franzido e fenda.","N","Malha shine","NM",1],
 /* Fornecedor Ademar Malhas: preço ≈ (custo + frete rateado 17,9%) × 2. Tamanho único; cor repetida = mais de uma unidade. */
 ["Batinha Malha","Blusas",59.9,"Casual","br:Único;ma:Único;pr:Único;pr:Único","Batinha em malha, leve e versátil para o dia a dia.","N","Malha","Ademar Malhas",1],
 ["Blusa Tricot","Blusas",139.9,"Casual","vm:Único;vm:Único;of:Único;ch:Único","Blusa em tricot, aconchegante e elegante.","N","Tricot","Ademar Malhas",1]];
 const SO=["PP","P","M","G","GG","Único"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
+/* quantidade de fotos por peça (arquivos <slug>.jpg, <slug>-2.jpg, ...) */
+const NF={"vestido-shine-preto":1,"blusa-paete-off-white":2,"vestido-paete-off-white":2,"macaquinho-off-white":4,"cropped-verde":2,"saia-verde":2,"vestido-midi-shine-vermelho":1,"vestido-longo-malha-shine":3};
 const PRODS=RAW.map((r,i)=>{const v=r[4].split(";").flatMap(g=>{const[c,t]=g.split(":");return t.split(",").map(s=>[c,s])}),tam=[...new Set(v.map(x=>x[1]))].sort((a,b)=>sk(a)-sk(b));
-return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:["assets/products/"+slug(r[0])+".jpg"]}});
+return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:Array.from({length:NF[slug(r[0])]||0},(_,k)=>"assets/products/"+slug(r[0])+(k?"-"+(k+1):"")+".jpg")}});
 const ALLT=[...new Set(PRODS.flatMap(p=>p.tam))].sort((a,b)=>sk(a)-sk(b)),ALLC=[...new Set(PRODS.flatMap(p=>p.cores))];
 const sz=(p,c)=>{const t=p.v.filter(x=>x[0]==c).map(x=>x[1]);return t.length==1?t[0]:null};
 const TP={"NEW IN":28,"CURADORIA ESPECIAL":24,"ROUPAS":23,"ACESSÓRIOS":"cover","BLUSAS":3,"CALÇAS":22,"VESTIDOS":9,"CONJUNTOS":31,"SAIAS":36,"MACACÕES":33,"CASUAL":25,"OFFICE":30,"NIGHT":7,"WEEKEND":35};
