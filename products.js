@@ -58,7 +58,7 @@ const RAW=[
 ["Blusa Tricot","Blusas",139.9,"Casual","vm:Único;vm:Único;of:Único;ch:Único","Blusa em tricot, aconchegante e elegante.","N","Tricot","Ademar Malhas",1]];
 const SO=["PP","P","M","G","GG","Único"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
 /* quantidade de fotos por peça (arquivos <slug>.jpg, <slug>-2.jpg, ...) */
-const NF={"vestido-shine-preto":1,"blusa-paete-off-white":2,"vestido-paete-off-white":2,"macaquinho-off-white":4,"cropped-verde":2,"saia-verde":2,"vestido-midi-shine-vermelho":1,"vestido-longo-malha-shine":3};
+const NF={"vestido-shine-preto":1,"blusa-paete-off-white":2,"vestido-paete-off-white":3,"macaquinho-off-white":4,"cropped-verde":2,"saia-verde":2,"vestido-midi-shine-vermelho":1,"vestido-longo-malha-shine":3};
 const PRODS=RAW.map((r,i)=>{const v=r[4].split(";").flatMap(g=>{const[c,t]=g.split(":");return t.split(",").map(s=>[c,s])}),tam=[...new Set(v.map(x=>x[1]))].sort((a,b)=>sk(a)-sk(b));
 return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:Array.from({length:NF[slug(r[0])]||0},(_,k)=>"assets/products/"+slug(r[0])+(k?"-"+(k+1):"")+".jpg")}});
 const ALLT=[...new Set(PRODS.flatMap(p=>p.tam))].sort((a,b)=>sk(a)-sk(b)),ALLC=[...new Set(PRODS.flatMap(p=>p.cores))];
