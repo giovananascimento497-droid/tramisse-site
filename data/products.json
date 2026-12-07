@@ -1020,7 +1020,7 @@
         {
           "cor": "ve",
           "tamanho": "P",
-          "estoque": 1
+          "estoque": 0
         }
       ],
       "imagens": [
@@ -2197,7 +2197,7 @@
         {
           "cor": "ro",
           "tamanho": "P",
-          "estoque": 1
+          "estoque": 0
         }
       ],
       "imagens": [
