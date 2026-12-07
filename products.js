@@ -43,16 +43,16 @@ const RAW=[
 ["Saia Amarração na Cintura","Saias",164.9,"Weekend","ma:P,M,G","Saia com detalhe de amarração na cintura.","N",""],
 ["Blusa Liocel","Blusas",109.9,"Weekend","ma:P,M,G","Blusa em liocel.","N","Liocel"],
 ["Blusa Chiffon","Blusas",89.9,"Night","am:P","Blusa em chiffon.","N","Chiffon"],
-/* Fornecedora NM: preço = custo + frete rateado (6,4%) × 2,4, final ,90. 1 unidade por tamanho. */
-["Conjunto Off White","Conjuntos",399.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
-["Cropped Verde","Croppeds",169.9,"Weekend","ve:P,M","Cropped verde, combina com a Saia Verde.","N","","NM",1],
-["Saia Verde","Saias",339.9,"Weekend","ve:P,M","Saia verde, combina com o Cropped Verde.","N","","NM",1],
-["Vestido Midi Shine Vermelho","Vestidos",379.9,"Night","vm:P,M","Vestido midi em tecido shine, com brilho sutil.","N","Shine","NM",1],
-["Macaquinho Off White","Macacões",429.9,"Weekend","of:P","Macaquinho off-white.","N","","NM",1],
-["Vestido Paetê Off White","Vestidos",249.9,"Night","of:P,M","Vestido off-white bordado em paetê.","N","Paetê","NM",1],
-["Blusa Paetê Off White","Blusas",159.9,"Night","of:P,M","Blusa off-white em paetê.","N","Paetê","NM",1],
-["Vestido Shine Preto","Vestidos",379.9,"Night","pr:M","Vestido em tecido shine, com brilho sutil.","N","Shine","NM",1],
-["Vestido Longo Malha Shine","Vestidos",479.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1]];
+/* Fornecedora NM: preço = custo + frete rateado (6,4%) × 2 (dobro), final ,90; teto da loja R$ 389,90. 1 unidade por tamanho. */
+["Conjunto Off White","Conjuntos",329.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
+["Cropped Verde","Croppeds",139.9,"Weekend","ve:P,M","Cropped verde, combina com a Saia Verde.","N","","NM",1],
+["Saia Verde","Saias",279.9,"Weekend","ve:P,M","Saia verde, combina com o Cropped Verde.","N","","NM",1],
+["Vestido Midi Shine Vermelho","Vestidos",319.9,"Night","vm:P,M","Vestido midi em tecido shine, com brilho sutil.","N","Shine","NM",1],
+["Macaquinho Off White","Macacões",359.9,"Weekend","of:P","Macaquinho off-white.","N","","NM",1],
+["Vestido Paetê Off White","Vestidos",209.9,"Night","of:P,M","Vestido off-white bordado em paetê.","N","Paetê","NM",1],
+["Blusa Paetê Off White","Blusas",129.9,"Night","of:P,M","Blusa off-white em paetê.","N","Paetê","NM",1],
+["Vestido Shine Preto","Vestidos",319.9,"Night","pr:M","Vestido em tecido shine, com brilho sutil.","N","Shine","NM",1],
+["Vestido Longo Malha Shine","Vestidos",389.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1]];
 const SO=["PP","P","M","G","GG"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
 const PRODS=RAW.map((r,i)=>{const v=r[4].split(";").flatMap(g=>{const[c,t]=g.split(":");return t.split(",").map(s=>[c,s])}),tam=[...new Set(v.map(x=>x[1]))].sort((a,b)=>sk(a)-sk(b));
 return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:["assets/products/"+slug(r[0])+".jpg"]}});
