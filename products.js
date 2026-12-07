@@ -1,6 +1,6 @@
 /* ===== DADOS (troque por API/CMS depois) ===== */
 const TREE={roupas:{"Partes de cima":["Blusas","Camisas","Regatas","Croppeds","T-shirts","Tops"],"Partes de baixo":["Calças","Saias","Shorts"],"Peças únicas":["Vestidos","Macacões"],"Alfaiataria":["Blazers","Coletes","Conjuntos"],"Outros":["Casacos","Kimonos"]},acessorios:{"Acessórios":["Bolsas","Cintos","Calçados","Bijuterias","Outros acessórios"]}};
-const CL={ro:["Rosa","#E8C4BC"],ve:["Verde","#CBD8BE"],of:["Off-white","#F2EEE6"],pr:["Preto","#1E1D1B"],br:["Branco","#FBFAF7"],ma:["Marrom","#4A2E22"],mr:["Marsala","#7A2F2F"],vi:["Vinho","#5A1F2E"],am:["Amarelo manteiga","#F0E3A8"],be:["Beringela","#4B2141"],ac:["Açaí","#5C1F4A"],vm:["Vermelho","#B3202B"],je:["Jeans escuro","#1F2B4A"],jm:["Jeans médio","#5B7396"],jc:["Jeans claro","#9FB5C9"],gf:["Grafite","#3B3936"],li:["Listrado azul","#B9CBE0"],xa:["Xadrez azul","#6F86A8"],xn:["Xadrez marinho","#2C3350"]};
+const CL={ro:["Rosa","#E8C4BC"],ve:["Verde","#CBD8BE"],of:["Off-white","#F2EEE6"],pr:["Preto","#1E1D1B"],br:["Branco","#FBFAF7"],ma:["Marrom","#4A2E22"],mr:["Marsala","#7A2F2F"],vi:["Vinho","#5A1F2E"],am:["Amarelo manteiga","#F0E3A8"],be:["Beringela","#4B2141"],ac:["Açaí","#5C1F4A"],vm:["Vermelho","#B3202B"],je:["Jeans escuro","#1F2B4A"],jm:["Jeans médio","#5B7396"],jc:["Jeans claro","#9FB5C9"],gf:["Grafite","#3B3936"],li:["Listrado azul","#B9CBE0"],xa:["Xadrez azul","#6F86A8"],xn:["Xadrez marinho","#2C3350"],ch:["Champagne","#E3D2B4"]};
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const ACC=TREE.acessorios.Acessórios;
 /* nome, subcategoria, preço, estilo, variantes cor:tamanhos;..., descrição, flags (N novo, K curadoria, B mais vendida), tecido, [fornecedor], [unidades por variante] */
@@ -52,8 +52,11 @@ const RAW=[
 ["Vestido Paetê Off White","Vestidos",199.9,"Night","of:P,M","Vestido off-white bordado em paetê.","N","Paetê","NM",1],
 ["Blusa Paetê Off White","Blusas",129.9,"Night","of:P,M","Blusa off-white em paetê.","N","Paetê","NM",1],
 ["Vestido Shine Preto","Vestidos",289.9,"Night","pr:M","Vestido em tecido shine, com brilho sutil.","N","Shine","NM",1],
-["Vestido Longo Malha Shine","Vestidos",299.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1]];
-const SO=["PP","P","M","G","GG"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
+["Vestido Longo Malha Shine","Vestidos",299.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1],
+/* Fornecedor Ademar Malhas: preço ≈ (custo + frete rateado 17,9%) × 2. Tamanho único; cor repetida = mais de uma unidade. */
+["Batinha Malha","Blusas",59.9,"Casual","br:Único;ma:Único;pr:Único;pr:Único","Batinha em malha, leve e versátil para o dia a dia.","N","Malha","Ademar Malhas",1],
+["Blusa Tricot","Blusas",139.9,"Casual","vm:Único;vm:Único;of:Único;ch:Único","Blusa em tricot, aconchegante e elegante.","N","Tricot","Ademar Malhas",1]];
+const SO=["PP","P","M","G","GG","Único"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
 const PRODS=RAW.map((r,i)=>{const v=r[4].split(";").flatMap(g=>{const[c,t]=g.split(":");return t.split(",").map(s=>[c,s])}),tam=[...new Set(v.map(x=>x[1]))].sort((a,b)=>sk(a)-sk(b));
 return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:["assets/products/"+slug(r[0])+".jpg"]}});
 const ALLT=[...new Set(PRODS.flatMap(p=>p.tam))].sort((a,b)=>sk(a)-sk(b)),ALLC=[...new Set(PRODS.flatMap(p=>p.cores))];
