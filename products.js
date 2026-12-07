@@ -3,7 +3,7 @@ const TREE={roupas:{"Partes de cima":["Blusas","Camisas","Regatas","Croppeds","T
 const CL={ro:["Rosa","#E8C4BC"],ve:["Verde","#CBD8BE"],of:["Off-white","#F2EEE6"],pr:["Preto","#1E1D1B"],br:["Branco","#FBFAF7"],ma:["Marrom","#4A2E22"],mr:["Marsala","#7A2F2F"],vi:["Vinho","#5A1F2E"],am:["Amarelo manteiga","#F0E3A8"],be:["Beringela","#4B2141"],ac:["Açaí","#5C1F4A"],vm:["Vermelho","#B3202B"],je:["Jeans escuro","#1F2B4A"],jm:["Jeans médio","#5B7396"],jc:["Jeans claro","#9FB5C9"],gf:["Grafite","#3B3936"],li:["Listrado azul","#B9CBE0"],xa:["Xadrez azul","#6F86A8"],xn:["Xadrez marinho","#2C3350"]};
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const ACC=TREE.acessorios.Acessórios;
-/* nome, subcategoria, preço, estilo, variantes cor:tamanhos;..., descrição, flags (N novo, K curadoria, B mais vendida), tecido */
+/* nome, subcategoria, preço, estilo, variantes cor:tamanhos;..., descrição, flags (N novo, K curadoria, B mais vendida), tecido, [fornecedor], [unidades por variante] */
 const RAW=[
 ["Blusa Gola Alta Poá","Blusas",149.9,"Casual","ro:P,M,G","Blusa de gola alta em tecido Rayon Sara, estampa poá.","N","Rayon Sara"],
 ["Calça Pantalona Alfaiataria","Calças",249.9,"Office","ve:P;ro:M","Calça pantalona em alfaiataria stretch Ciao Sella.","NB","Alfaiataria stretch Ciao Sella"],
@@ -42,10 +42,20 @@ const RAW=[
 ["Regata Poliamida Premium","Regatas",109.9,"Casual","ma:P,M,G;pr:P,M,G","Regata em poliamida premium.","NB","Poliamida premium"],
 ["Saia Amarração na Cintura","Saias",164.9,"Weekend","ma:P,M,G","Saia com detalhe de amarração na cintura.","N",""],
 ["Blusa Liocel","Blusas",109.9,"Weekend","ma:P,M,G","Blusa em liocel.","N","Liocel"],
-["Blusa Chiffon","Blusas",89.9,"Night","am:P","Blusa em chiffon.","N","Chiffon"]];
+["Blusa Chiffon","Blusas",89.9,"Night","am:P","Blusa em chiffon.","N","Chiffon"],
+/* Fornecedora NM: preço = custo + frete rateado (6,4%) × 2,4, final ,90. 1 unidade por tamanho. */
+["Conjunto Off White","Conjuntos",399.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
+["Cropped Verde","Croppeds",169.9,"Weekend","ve:P,M","Cropped verde, combina com a Saia Verde.","N","","NM",1],
+["Saia Verde","Saias",339.9,"Weekend","ve:P,M","Saia verde, combina com o Cropped Verde.","N","","NM",1],
+["Vestido Midi Shine Vermelho","Vestidos",379.9,"Night","vm:P,M","Vestido midi em tecido shine, com brilho sutil.","N","Shine","NM",1],
+["Macaquinho Off White","Macacões",429.9,"Weekend","of:P","Macaquinho off-white.","N","","NM",1],
+["Vestido Paetê Off White","Vestidos",249.9,"Night","of:P,M","Vestido off-white bordado em paetê.","N","Paetê","NM",1],
+["Blusa Paetê Off White","Blusas",159.9,"Night","of:P,M","Blusa off-white em paetê.","N","Paetê","NM",1],
+["Vestido Shine Preto","Vestidos",379.9,"Night","pr:M","Vestido em tecido shine, com brilho sutil.","N","Shine","NM",1],
+["Vestido Longo Malha Shine","Vestidos",479.9,"Night","vm:M","Vestido longo em malha shine vermelha.","N","Malha shine","NM",1]];
 const SO=["PP","P","M","G","GG"],sk=x=>SO.includes(x)?SO.indexOf(x):10+ +x;
 const PRODS=RAW.map((r,i)=>{const v=r[4].split(";").flatMap(g=>{const[c,t]=g.split(":");return t.split(",").map(s=>[c,s])}),tam=[...new Set(v.map(x=>x[1]))].sort((a,b)=>sk(a)-sk(b));
-return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*2])),col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:["assets/products/"+slug(r[0])+".jpg"]}});
+return{id:i+1,slug:slug(r[0]),nome:r[0],desc:r[5],det:r[7],preco:r[2],de:0,cat:"roupas",sub:r[1],estilo:r[3],v,cores:[...new Set(v.map(x=>x[0]))],tam,est:Object.fromEntries(tam.map(t=>[t,v.filter(x=>x[1]==t).length*(r[9]??2)])),forn:r[8]||"",col:"Coleção atual",flags:r[6],tags:[slug(r[1]),r[3].toLowerCase()],img:["assets/products/"+slug(r[0])+".jpg"]}});
 const ALLT=[...new Set(PRODS.flatMap(p=>p.tam))].sort((a,b)=>sk(a)-sk(b)),ALLC=[...new Set(PRODS.flatMap(p=>p.cores))];
 const sz=(p,c)=>{const t=p.v.filter(x=>x[0]==c).map(x=>x[1]);return t.length==1?t[0]:null};
 const TP={"NEW IN":28,"CURADORIA ESPECIAL":24,"ROUPAS":23,"ACESSÓRIOS":"cover","BLUSAS":3,"CALÇAS":22,"VESTIDOS":9,"CONJUNTOS":31,"SAIAS":36,"MACACÕES":33,"CASUAL":25,"OFFICE":30,"NIGHT":7,"WEEKEND":35};
