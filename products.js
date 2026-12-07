@@ -43,16 +43,16 @@ const RAW=[
 ["Saia Amarração na Cintura","Saias",164.9,"Weekend","ma:P,M,G","Saia com detalhe de amarração na cintura.","N",""],
 ["Blusa Liocel","Blusas",109.9,"Weekend","ma:P,M,G","Blusa em liocel.","N","Liocel"],
 ["Blusa Chiffon","Blusas",89.9,"Night","am:P","Blusa em chiffon.","N","Chiffon"],
-/* Fornecedora NM: preço = custo + frete rateado (6,4%) margem entre 50% e 105% sobre o custo, teto de R$ 299,90. 1 unidade por tamanho. */
-["Conjunto Off White","Conjuntos",299.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
-["Cropped Verde","Croppeds",139.9,"Weekend","ve:P,M","Cropped tomara que caia estruturado, com recortes e barra assimétrica. Forma conjunto com a Saia Verde.","N","","NM",1],
-["Saia Verde","Saias",269.9,"Weekend","ve:P,M","Saia longa evasê, com bolsos. Forma conjunto com o Cropped Verde.","N","","NM",1],
-["Vestido Midi Shine Vermelho","Vestidos",289.9,"Night","vm:P,M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
-["Macaquinho Off White","Macacões",299.9,"Weekend","of:P","Macaquinho fluido de mangas amplas, decote transpassado, cintura elástica e babados em camadas.","N","","NM",1],
-["Vestido Paetê Off White","Vestidos",199.9,"Night","of:P,M","Vestido curto em paetê, alças finas, com renda no decote e na barra.","N","Paetê","NM",1],
-["Blusa Paetê Off White","Blusas",129.9,"Night","of:P,M","Blusa de alças finas toda em paetê, decote em V e caimento solto.","N","Paetê","NM",1],
-["Vestido Shine Preto","Vestidos",289.9,"Night","pr:M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
-["Vestido Longo Malha Shine","Vestidos",299.9,"Night","vm:M","Vestido longo em malha shine, alças finas, blusê com cós franzido e fenda.","N","Malha shine","NM",1],
+/* Fornecedora NM: preço = custo + frete rateado (6,4%) preços definidos pela loja (07/12/2026). 1 unidade por tamanho. */
+["Conjunto Off White","Conjuntos",279.9,"Office","of:M","Conjunto off-white de linhas limpas e caimento elegante.","N","","NM",1],
+["Cropped Verde","Croppeds",119.9,"Weekend","ve:P,M","Cropped tomara que caia estruturado, com recortes e barra assimétrica. Forma conjunto com a Saia Verde.","N","","NM",1],
+["Saia Verde","Saias",219.9,"Weekend","ve:P,M","Saia longa evasê, com bolsos. Forma conjunto com o Cropped Verde.","N","","NM",1],
+["Vestido Midi Shine Vermelho","Vestidos",249.9,"Night","vm:P,M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
+["Macaquinho Off White","Macacões",259.9,"Weekend","of:P","Macaquinho fluido de mangas amplas, decote transpassado, cintura elástica e babados em camadas.","N","","NM",1],
+["Vestido Paetê Off White","Vestidos",179.9,"Night","of:P,M","Vestido curto em paetê, alças finas, com renda no decote e na barra.","N","Paetê","NM",1],
+["Blusa Paetê Off White","Blusas",94.9,"Night","of:P,M","Blusa de alças finas toda em paetê, decote em V e caimento solto.","N","Paetê","NM",1],
+["Vestido Shine Preto","Vestidos",249.9,"Night","pr:M","Vestido midi em malha shine, um ombro só, com franzido estratégico e fenda.","N","Shine","NM",1],
+["Vestido Longo Malha Shine","Vestidos",289.9,"Night","vm:M","Vestido longo em malha shine, alças finas, blusê com cós franzido e fenda.","N","Malha shine","NM",1],
 /* Fornecedor Ademar Malhas: preço ≈ (custo + frete rateado 17,9%) × 2. Tamanho único; cor repetida = mais de uma unidade. */
 ["Batinha Malha","Blusas",59.9,"Casual","br:Único;ma:Único;pr:Único;pr:Único","Batinha em malha, leve e versátil para o dia a dia.","N","Malha","Ademar Malhas",1],
 ["Blusa Tricot","Blusas",139.9,"Casual","vm:Único;vm:Único;of:Único;ch:Único","Blusa em tricot, aconchegante e elegante.","N","Tricot","Ademar Malhas",1]];
