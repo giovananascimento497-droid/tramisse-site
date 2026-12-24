@@ -1839,7 +1839,7 @@
         {
           "cor": "am",
           "tamanho": "G",
-          "estoque": 1
+          "estoque": 0
         },
         {
           "cor": "mf",
@@ -2153,7 +2153,7 @@
         {
           "cor": "ro",
           "tamanho": "U",
-          "estoque": 1
+          "estoque": 0
         },
         {
           "cor": "br",
